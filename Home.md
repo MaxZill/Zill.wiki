@@ -84,7 +84,7 @@ You need to create and save the keys and addresses sr25519 and ed25519.
 
 Сreate and save the keys and addresses ed25519.
 
-    ` subkey inspect --scheme ed25519 "<Your Mnemonic>"`
+     subkey inspect --scheme ed25519 "<Your Mnemonic>"
 
 You should have two keys. Keys and   mnemonic phrase should appear.
 
