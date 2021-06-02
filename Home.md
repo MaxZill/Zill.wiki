@@ -13,6 +13,7 @@ Technical characteristics are indicated in the official guide of Parastate devel
 
 ## Server selection.
 First you need to rent a server. I like the digital ocean service:https://cloud.digitalocean.com/
+
 ![](https://github.com/MaxZill/Zill/blob/main/%D0%B8%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_viber_2021-06-01_09-28-04.jpg)
 
 Choose ubuntu 20.o4.
@@ -21,6 +22,7 @@ Choose the basic tariff.
 Server cost will be $ 48 per month.
 
 Then create a drop.
+
 ![](https://github.com/MaxZill/Zill/blob/main/%D0%B8%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_viber_2021-06-01_09-43-31.jpg)
 
 ## Server connection
@@ -31,6 +33,7 @@ https://mobaxterm.mobatek.net/
  
 Create new ssh connection in MobaXTerm with username root.
 The connection will look like this.
+
 ![](https://github.com/MaxZill/Zill/blob/main/%D0%B8%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_viber_2021-06-01_09-55-20.jpg)
 
 Next, you need to enter the commands. Commands are entered by clicking the mouse wheel.
@@ -72,20 +75,26 @@ Press Enter to start installation.
 ## Key creation
 You need to create and save the keys and addresses sr25519 and ed25519.
 
-    curl https://getsubstrate.io -sSf | bash -s -- --fast
-    cargo install --force subkey --git https://github.com/paritytech/substrate --version 2.0.1 --locked
+ Сreate and save the keys and addresses sr25519. 
+
+     curl https://getsubstrate.io -sSf | bash -s -- --fast
+     cargo install --force subkey --git https://github.com/paritytech/substrate --version 2.0.1 --locked
 
     subkey generate --scheme sr25519
 
-    subkey inspect --scheme ed25519 "<Your Mnemonic>"
+Сreate and save the keys and addresses ed25519.
 
-Keys and   mnemonic phrase should appear.
+   subkey inspect --scheme ed25519 "<Your Mnemonic>"
+
+You should have two keys. Keys and   mnemonic phrase should appear.
+
 ![](https://github.com/MaxZill/Zill/blob/main/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9.png)
 
 Store them in a safe place
 
 Use tmux to run node when you will close MobaxTerm.
     tmux new -s state
+
 ![](https://github.com/MaxZill/Zill/blob/main/tm.jpg)
 
 Enter the next command.
@@ -110,6 +119,7 @@ Do not forget to come up with and substitute your node name for < Your Node Name
 The name of your node, which you came, should appear in the telemetry.
 
 https://telemetry.polkadot.io/#list/ParaState%20Testnet%202021-04-22.
+
 
 ![](https://github.com/MaxZill/Zill/blob/main/%D1%82%D0%B5%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F.png)
 
@@ -141,6 +151,8 @@ Now you can detach screen by pressing Ctrl+A then D. And disconnect from docker 
 An SSH tunnel needs to be created from your host to your workstation. This can be done using MobaXterm. The MobaXterm panel has a tunneling option.
 Select this option and fill in the fields.
 
+The images used below are taken from open source https://nodes.guru/parastate/setup-guide/en.
+
 
 ![Image taken from open source https://nodes.guru/parastate/setup-guide/en](https://github.com/MaxZill/Zill/blob/main/tonn.jpg)
 
@@ -149,5 +161,48 @@ Select this option and fill in the fields.
 ![Image taken from open source https://nodes.guru/parastate/setup-guide/en](https://github.com/MaxZill/Zill/blob/main/tonn2.jpg)
 
 
+Click start.
+
+This is going to connect your IP with node so you can see yourself at Polkadot-JS Apps UI.
+
+## Polkadot interface
+
+Go to the Polkadot interface:
+https://polkadot.js.org/apps/
+
+Developer -> RPC Call and choose author and insertKey
+
+At this step we will need our generated sr25519 and ed25519 keys.
+
+` 	keytype: aura`
+
+`	suri: <Your Mnemonic>`
+
+` 	publicKey: <Your Raw sr25519 Key>`
 
 
++
+`    keytype: gran`
+
+`    suri: <Your Mnemonic>`
+
+`    publicKey: <Your Raw ed25519 Key>`
+
+
+
+
+Final step is to join validator set.
+Developer -> RPC Call and choose author and rotateKeys()
+Submit and copy result.
+Developer -> Extrinsics and choose session and setKeys(keys, proof). Paste copied hex value (rotate keys) to keys field and set 0x00 to the proof field.
+
+
+![](https://github.com/MaxZill/Zill/blob/main/polka.jpg)
+
+
+
+I wish you success!
+
+## Official guide:
+
+https://github.com/ParaState/frontier/wiki/ParaState-Testnet-Node-Setup-Guideline#add-your-key-to-your-parastate-node
