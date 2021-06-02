@@ -68,3 +68,44 @@ Press Enter to start installation.
     rustup update nightly && rustup update stable
     rustup target add wasm32-unknown-unknown --toolchain nightly
 
+
+## Key creation
+You need to create and save the keys and addresses sr25519 and ed25519.
+
+    curl https://getsubstrate.io -sSf | bash -s -- --fast
+    cargo install --force subkey --git https://github.com/paritytech/substrate --version 2.0.1 --locked
+
+    subkey generate --scheme sr25519
+
+    subkey inspect --scheme ed25519 "<Your Mnemonic>"
+
+Keys and   mnemonic phrase should appear.
+![](https://github.com/MaxZill/Zill/blob/main/%D0%91%D0%B5%D0%B7%D1%8B%D0%BC%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9.png)
+
+Store them in a safe place
+
+Use tmux to run node when you will close MobaxTerm.
+    tmux new -s state
+![](https://github.com/MaxZill/Zill/blob/main/tm.jpg)
+
+Enter the next command.
+Do not forget to come up with and substitute your node name for < Your Node Name >.
+
+    git clone https://github.com/ParaState/frontier.git
+    cd frontier
+    cargo run --release --bin frontier-template-node -- \
+        --execution=Native \
+        --base-path ./data \
+        --chain ./specs/2021-04-22-spec-raw.json \
+        --port 30333 \
+        --rpc-port 9933 \
+        --ws-port 9944 \
+        --validator \
+        --telemetry-url 'wss://telemetry.polkadot.io/submit/ 0' \
+        --name '<Your Node Name>' \
+        --bootnodes /ip4/13.67.57.72/tcp/30333/p2p/12D3KooWNwpkJk3f4fUEc9cjSzLC5xE3opf25pjt7izfNGc1v5Tu
+
+
+
+
+
