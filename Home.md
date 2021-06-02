@@ -105,6 +105,48 @@ Do not forget to come up with and substitute your node name for < Your Node Name
         --name '<Your Node Name>' \
         --bootnodes /ip4/13.67.57.72/tcp/30333/p2p/12D3KooWNwpkJk3f4fUEc9cjSzLC5xE3opf25pjt7izfNGc1v5Tu
 
+![](https://github.com/MaxZill/Zill/blob/main/%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D0%BB%D0%B8%20%D0%BD%D0%BE%D0%B4%D1%83.png)
+
+The name of your node, which you came, should appear in the telemetry.
+
+https://telemetry.polkadot.io/#list/ParaState%20Testnet%202021-04-22.
+
+![](https://github.com/MaxZill/Zill/blob/main/%D1%82%D0%B5%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F.png)
+
+## Add Your Key to Your ParaState Node.
+We need to restart our node with temporary keys –rpc-methods Unsafe and –unsafe-ws-external
+Go to docker container.
+    docker exec -it parastate bash
+Connect to your screen.
+    screen -rd parastate
+Press Ctrl-C
+Start your node – do not forget to insert your node name:
+
+    cargo run --release --bin frontier-template-node -- \
+    --execution=Native \
+    --base-path ./data \
+    --chain ./specs/2021-04-22-spec-raw.json \
+    --port 30333 \
+    --rpc-port 9933 \
+    --ws-port 9944 \
+    --validator \
+    --telemetry-url 'wss://telemetry.polkadot.io/submit/ 0' \
+    --name 'Your Node Name' \
+    --bootnodes /ip4/13.67.57.72/tcp/30333/p2p/12D3KooWNwpkJk3f4fUEc9cjSzLC5xE3opf25pjt7izfNGc1v5Tu \
+    --rpc-methods Unsafe \
+    --unsafe-ws-external
+Now you can detach screen by pressing Ctrl+A then D. And disconnect from docker container using
+
+## SSH tunneling
+An SSH tunnel needs to be created from your host to your workstation. This can be done using MobaXterm. The MobaXterm panel has a tunneling option.
+Select this option and fill in the fields.
+
+
+![Image taken from open source https://nodes.guru/parastate/setup-guide/en](https://github.com/MaxZill/Zill/blob/main/tonn.jpg)
+
+
+
+![Image taken from open source https://nodes.guru/parastate/setup-guide/en](https://github.com/MaxZill/Zill/blob/main/tonn2.jpg)
 
 
 
